@@ -11,6 +11,7 @@ public class DetalleVenta {
     private final int cantidad;
 
     public DetalleVenta(Producto producto, int cantidad) {
+        // Validamos antes de guardar para no tener líneas de venta incompletas o con cantidad cero
         if (producto == null) {
             throw new IllegalArgumentException("El producto del detalle no puede ser nulo.");
         }
@@ -29,6 +30,7 @@ public class DetalleVenta {
         return cantidad;
     }
 
+    // Calcula el valor de esta línea multiplicando el precio unitario por las unidades vendidas
     public double getSubtotal() {
         return producto.getPrecio() * cantidad;
     }

@@ -10,6 +10,7 @@ public final class MonedaUtil {
 
     private static final DecimalFormat FORMATO_MONEDA;
 
+    // Configuramos los separadores manualmente para que siempre use punto en miles ($ 3.500)
     static {
         DecimalFormatSymbols simbolos = new DecimalFormatSymbols();
         simbolos.setGroupingSeparator('.');
@@ -17,6 +18,7 @@ public final class MonedaUtil {
         FORMATO_MONEDA = new DecimalFormat("#,##0.##", simbolos);
     }
 
+    // Constructor privado porque esta clase solo expone métodos estáticos
     private MonedaUtil() {
     }
 

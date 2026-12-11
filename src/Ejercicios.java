@@ -21,11 +21,13 @@ public class Ejercicios {
             throw new IllegalArgumentException("El arreglo no puede ser nulo ni estar vacío.");
         }
 
+        // Arrancamos con el primer elemento como referencia para comparar el resto
         int mayor = numeros[0];
         int menor = numeros[0];
-        long suma = 0;
+        long suma = 0; // Usamos long por si la suma crece mucho
         int pares = 0;
 
+        // Recorremos el arreglo una sola vez para sacar todos los datos sin ordenar ni usar streams
         for (int numero : numeros) {
             if (numero > mayor) {
                 mayor = numero;
@@ -39,7 +41,9 @@ public class Ejercicios {
             suma += numero;
         }
 
+        // Convertimos a double antes de dividir para no perder los decimales
         double promedio = (double) suma / numeros.length;
+        // Locale.US asegura que el decimal salga con punto (6.40) sin importar el idioma del sistema
         System.out.printf(
                 Locale.US,
                 "Mayor: %d | Menor: %d | Promedio: %.2f | Pares: %d%n",
@@ -55,10 +59,12 @@ public class Ejercicios {
             return false;
         }
 
+        // Comparamos desde los extremos hacia el centro para no crear cadenas nuevas
         int izquierda = 0;
         int derecha = texto.length() - 1;
 
         while (izquierda < derecha) {
+            // Si encontramos espacios, avanzamos el puntero sin comparar
             char charIzq = texto.charAt(izquierda);
             if (Character.isWhitespace(charIzq)) {
                 izquierda++;
@@ -71,6 +77,7 @@ public class Ejercicios {
                 continue;
             }
 
+            // Comparamos en minúscula para ignorar diferencias entre mayúsculas y minúsculas
             if (Character.toLowerCase(charIzq) != Character.toLowerCase(charDer)) {
                 return false;
             }
@@ -85,14 +92,17 @@ public class Ejercicios {
      * 1.3 Cuenta cuántas veces aparece cada palabra en un texto sin distinguir mayúsculas.
      */
     public static Map<String, Integer> contarPalabras(String texto) {
+        // LinkedHashMap guarda el conteo respetando el orden en que aparece cada palabra
         Map<String, Integer> conteo = new LinkedHashMap<>();
         if (texto == null || texto.isBlank()) {
             return conteo;
         }
 
+        // Pasamos todo a minúsculas y separamos por cualquier carácter que no sea letra ni número
         String[] palabras = texto.toLowerCase(Locale.ROOT).trim().split("[^\\p{L}\\p{N}]+");
         for (String palabra : palabras) {
             if (!palabra.isEmpty()) {
+                // Si ya estaba en el mapa le sumamos 1; si no, arranca en 0 + 1
                 conteo.put(palabra, conteo.getOrDefault(palabra, 0) + 1);
             }
         }
@@ -107,11 +117,13 @@ public class Ejercicios {
             return new int[0];
         }
 
+        // LinkedHashSet descarta repetidos automáticamente manteniendo el orden original
         Set<Integer> unicos = new LinkedHashSet<>();
         for (int numero : numeros) {
             unicos.add(numero);
         }
 
+        // Pasamos los elementos únicos del Set al nuevo arreglo int[]
         int[] resultado = new int[unicos.size()];
         int indice = 0;
         for (int numero : unicos) {
@@ -129,6 +141,7 @@ public class Ejercicios {
             return "No válida: la contraseña está vacía";
         }
 
+        // Vamos guardando cada regla que no se cumpla para dar un mensaje preciso
         List<String> faltantes = new ArrayList<>();
         if (contrasena.length() < 8) {
             faltantes.add("debe tener al menos 8 caracteres");
@@ -138,6 +151,7 @@ public class Ejercicios {
         boolean tieneMinuscula = false;
         boolean tieneNumero = false;
 
+        // Revisamos carácter por carácter qué requisitos cumple la contraseña
         for (int i = 0; i < contrasena.length(); i++) {
             char c = contrasena.charAt(i);
             if (Character.isUpperCase(c)) {
@@ -159,6 +173,7 @@ public class Ejercicios {
             faltantes.add("falta un número");
         }
 
+        // Si la lista quedó vacía es porque pasó todas las validaciones
         if (faltantes.isEmpty()) {
             return "Válida";
         }

@@ -8,6 +8,7 @@ import java.util.Locale;
  */
 public class Producto {
 
+    // El código identifica de forma única al producto, así que no tiene setter
     private final String codigo;
     private String nombre;
     private Categoria categoria;
@@ -18,7 +19,9 @@ public class Producto {
         if (codigo == null || codigo.isBlank()) {
             throw new IllegalArgumentException("El código del producto no puede estar vacío.");
         }
+        // Normalizamos el código sin espacios extra y en mayúsculas para evitar inconsistencias
         this.codigo = codigo.trim().toUpperCase(Locale.ROOT);
+        // Reutilizamos los setters para que apliquen las mismas validaciones desde el constructor
         setNombre(nombre);
         setCategoria(categoria);
         setPrecio(precio);
@@ -56,6 +59,7 @@ public class Producto {
     }
 
     public void setPrecio(double precio) {
+        // Evitamos precios en cero, negativos o valores numéricos inválidos (NaN/Infinito)
         if (precio <= 0 || Double.isNaN(precio) || Double.isInfinite(precio)) {
             throw new IllegalArgumentException("El precio del producto debe ser mayor que 0.");
         }
@@ -75,6 +79,7 @@ public class Producto {
 
     @Override
     public String toString() {
+        // Alineamos las columnas para que se vea ordenado al listar varios productos en consola
         return String.format(
                 "[%s] %-20s | %-10s | Precio: %-10s | Stock: %d",
                 codigo, nombre, categoria, MonedaUtil.formatear(precio), stock

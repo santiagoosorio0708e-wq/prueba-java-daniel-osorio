@@ -30,6 +30,7 @@ public class Venta {
         }
         this.numero = numero;
         this.fecha = fecha;
+        // Hacemos una copia inmutable para que nadie pueda alterar los detalles desde afuera
         this.detalles = Collections.unmodifiableList(new ArrayList<>(detalles));
     }
 
@@ -45,6 +46,7 @@ public class Venta {
         return detalles;
     }
 
+    // Suma los subtotales de cada producto incluido en la venta
     public double getTotal() {
         double total = 0;
         for (DetalleVenta detalle : detalles) {
@@ -55,13 +57,14 @@ public class Venta {
 
     @Override
     public String toString() {
+        // Armamos el recibo línea por línea con la fecha formateada y el total al final
         StringBuilder sb = new StringBuilder();
         sb.append("Venta #").append(numero)
           .append(" (").append(fecha.format(FORMATO_FECHA)).append(")\n");
         for (DetalleVenta detalle : detalles) {
             sb.append(detalle).append("\n");
         }
-        sb.append(String.format("  %-27s %s", "TOTAL", MonedaUtil.formatear(getTotal())));
+        sb.append(String.format("  %-28s %s", "TOTAL", MonedaUtil.formatear(getTotal())));
         return sb.toString();
     }
 }
