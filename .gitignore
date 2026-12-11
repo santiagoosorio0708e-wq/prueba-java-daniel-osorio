@@ -1,0 +1,21 @@
+# Compilados Java
+out/
+bin/
+target/
+build/
+*.class
+*.jar
+
+# IDEs y editores
+.idea/
+*.iml
+.vscode/
+.settings/
+.classpath
+.project
+
+# Datos generados en ejecucion y secretos
+data/
+*.csv
+.env
+*.log
